@@ -11,8 +11,23 @@ main {
   padding: 0 16px;
 }
 
+main.wide {
+  max-width: none;
+  margin: 40px 24px;
+}
+
 h1 {
   margin-top: 16px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid #dfe3eb;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  white-space: nowrap;
 }
 
 a {

@@ -1,6 +1,6 @@
 # HubSpot Custom Object Integration: Rums
 
-Kleine Node.js-app die records van het custom object **Rums** in het Bikkelhart demo-account ophaalt en aanmaakt via de HubSpot CRM API. Interne demo voor Bikkelhart.
+Kleine Node.js-app die records van het custom object **Rums** in het Bikkelhart demo-account ophaalt en aanmaakt via de HubSpot CRM API. Interne demo voor Bikkelhart, gebaseerd op de [starter-repository van HubSpot Academy](https://github.com/HubSpot-Academy/integrating-with-hubspot-i-foundations-practicum).
 
 Gebouwd met Express, Axios, dotenv en Pug.
 
@@ -16,7 +16,11 @@ https://app.hubspot.com/contacts/6645431/objects/2-48625379/views/all/list
 - `crm.objects.custom` (read/write)
 - `crm.objects.contacts` (read/write)
 
-**Custom object Rums** (`2-48625379`), dat al bestond in het demo-account en is geassocieerd met Contacts. De app gebruikt deze properties:
+**Custom object Rums** (`2-48625379`), dat al bestond in het demo-account en is geassocieerd met Contacts.
+
+De homepage toont **alle custom properties** van Rums (21 kolommen). De kolommen en labels worden live uit HubSpot opgehaald, dus een nieuwe property verschijnt vanzelf in de tabel.
+
+Het formulier vult deze properties in:
 
 | Property | Label | Type |
 | --- | --- | --- |
@@ -44,7 +48,7 @@ De keuzeopties in het formulier worden live uit HubSpot opgehaald.
 
 | Methode | Route | Wat het doet |
 | --- | --- | --- |
-| GET | `/` | Haalt alle rums op, met de custom properties, en toont ze in een tabel (`homepage.pug`) |
+| GET | `/` | Haalt alle rums op, met al hun custom properties, en toont ze in een tabel (`homepage.pug`) |
 | GET | `/update-cobj` | Toont het formulier (`updates.pug`) |
 | POST | `/update-cobj` | Maakt een nieuwe rum aan in HubSpot en stuurt je terug naar de homepage |
 

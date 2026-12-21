@@ -14,8 +14,8 @@ const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
 const CUSTOM_OBJECT_TYPE = process.env.CUSTOM_OBJECT_TYPE || '2-48625379';
 const PORT = process.env.PORT || 3000;
 
-// De custom properties van Rums die we tonen en invullen
-const PROPERTIES = ['rum', 'distillery_name', 'country_region', 'category_1'];
+// De naam-property van Rums; die komt als eerste kolom in de tabel
+const NAME_PROPERTY = 'rum';
 
 const hubspot = axios.create({
   baseURL: 'https://api.hubapi.com',
@@ -35,14 +35,41 @@ async function getOptions(propertyName) {
   return response.data.options.filter((option) => !option.hidden);
 }
 
-// ROUTE 1: homepage met een tabel van alle Rums
+// Haalt alle custom properties van het object op (dus niet de standaard hs_-velden),
+// met de naam-property vooraan
+async function getCustomProperties() {
+  const response = await hubspot.get(`/crm/v3/properties/${CUSTOM_OBJECT_TYPE}`);
+  return response.data.results
+    .filter((property) => !property.hubspotDefined && !property.hidden)
+    .sort((a, b) => (a.name === NAME_PROPERTY ? -1 : b.name === NAME_PROPERTY ? 1 : a.label.localeCompare(b.label)));
+}
+
+// Zet een ruwe HubSpot-waarde om naar iets leesbaars voor in de tabel
+function formatValue(property, value) {
+  if (value === null || value === undefined || value === '') return '';
+  if (property.type === 'enumeration') {
+    return value
+      .split(';')
+      .map((v) => (property.options.find((o) => o.value === v) || {}).label || v)
+      .join(', ');
+  }
+  if (property.type === 'date' || property.type === 'datetime') {
+    return new Date(value).toLocaleDateString('nl-NL');
+  }
+  return value;
+}
+
+// ROUTE 1: homepage met een tabel van alle Rums en al hun custom properties
 app.get('/', async (req, res) => {
   try {
+    const columns = await getCustomProperties();
     const response = await hubspot.get(`/crm/v3/objects/${CUSTOM_OBJECT_TYPE}`, {
-      params: { properties: PROPERTIES.join(','), limit: 100 },
+      params: { properties: columns.map((c) => c.name).join(','), limit: 100 },
     });
-    const rums = response.data.results;
-    res.render('homepage', { title: 'Rums | Integrating With HubSpot I Practicum', rums });
+    const rums = response.data.results.map((record) =>
+      columns.map((column) => formatValue(column, record.properties[column.name]))
+    );
+    res.render('homepage', { title: 'Rums | Integrating With HubSpot I Practicum', columns, rums });
   } catch (error) {
     logError(error);
     res.status(500).send('Kon de records niet ophalen uit HubSpot. Kijk in de terminal voor details.');
