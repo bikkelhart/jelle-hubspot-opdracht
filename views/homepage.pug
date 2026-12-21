@@ -7,19 +7,21 @@ html(lang="en")
   body
     main
       a.button(href="/update-cobj") Add to this table
-      h1 Pokémon
-      if pokemons.length
+      h1 Rums
+      if rums.length
         table
           thead
             tr
-              th Name
-              th Type
-              th Level
+              th Rum
+              th Distillery Name
+              th Country/Region
+              th Category
           tbody
-            each pokemon in pokemons
+            each rum in rums
               tr
-                td= pokemon.properties.name
-                td.type= pokemon.properties.pokemon_type
-                td= pokemon.properties.level
+                td= rum.properties.rum
+                td= rum.properties.distillery_name
+                td= rum.properties.country_region
+                td= rum.properties.category_1
       else
-        p Nog geen Pokémon gevonden.
+        p Nog geen rums gevonden.

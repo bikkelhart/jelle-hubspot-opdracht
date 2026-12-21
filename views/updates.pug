@@ -7,17 +7,24 @@ html(lang="en")
   body
     main
       a(href="/") Return to the homepage
-      h1 Add a Pokémon
+      h1 Add a rum
       form(method="POST", action="/update-cobj")
-        label(for="name") Name
-        input#name(type="text", name="name", required)
+        label(for="rum") Rum
+        input#rum(type="text", name="rum", required)
 
-        label(for="pokemon_type") Type
-        select#pokemon_type(name="pokemon_type", required)
-          each type in ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy']
-            option(value=type.toLowerCase())= type
+        label(for="distillery_name") Distillery Name
+        input#distillery_name(type="text", name="distillery_name", required)
 
-        label(for="level") Level
-        input#level(type="number", name="level", min="1", max="100", required)
+        label(for="country_region") Country/Region
+        select#country_region(name="country_region", required)
+          option(value="") Choose a country
+          each country in countries
+            option(value=country.value)= country.label
+
+        label(for="category_1") Category
+        select#category_1(name="category_1", required)
+          option(value="") Choose a category
+          each category in categories
+            option(value=category.value)= category.label
 
         button(type="submit") Create
