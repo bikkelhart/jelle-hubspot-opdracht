@@ -4,6 +4,12 @@ Kleine Node.js-app die records van het custom object **Rums** in het Bikkelhart 
 
 Gebouwd met Express, Axios, dotenv en Pug.
 
+## Werkwijze: ontwikkeld met Claude Code
+
+Bij Bikkelhart werken we tegenwoordig standaard met [Claude Code](https://www.claude.com/product/claude-code) voor ons development werk. Ook dit project is met Claude Code gebouwd: de opzet, de code, de templates en de documentatie. In de commitgeschiedenis zie je dat terug aan de vermelding `Co-Authored-By: Claude`.
+
+Het werk is gecontroleerd door Jelle van den Berg. Hij heeft de keuzes gemaakt (zoals het custom object Rums uit het demo-account), de HubSpot-inrichting beoordeeld en de werking van de app getest.
+
 ## Lijstweergave van het custom object
 
 https://app.hubspot.com/contacts/6645431/objects/2-48625379/views/all/list
