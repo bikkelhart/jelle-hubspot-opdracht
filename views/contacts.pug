@@ -1,0 +1,23 @@
+//- Referentievoorbeeld: zo zou een tabel met contacten eruitzien.
+//- Wordt niet gebruikt door een route.
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main
+      h1 Contacts
+      table
+        thead
+          tr
+            th First name
+            th Last name
+            th Email
+        tbody
+          each contact in data
+            tr
+              td= contact.properties.firstname
+              td= contact.properties.lastname
+              td= contact.properties.email
