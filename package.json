@@ -1,12 +1,11 @@
 {
   "name": "jelle-hubspot-opdracht",
   "version": "1.0.0",
-  "description": "Kleine Node.js-app die Pokémon-records van een HubSpot custom object ophaalt en aanmaakt.",
+  "description": "Kleine Node.js-app die records van het HubSpot custom object Rums ophaalt en aanmaakt.",
   "main": "index.js",
   "private": true,
   "scripts": {
-    "start": "node index.js",
-    "setup": "node scripts/setup-custom-object.js"
+    "start": "node index.js"
   },
   "dependencies": {
     "axios": "^1.7.0",
