@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main
+      a(href="/") Return to the homepage
+      h1 Add a Pokémon
+      form(method="POST", action="/update-cobj")
+        label(for="name") Name
+        input#name(type="text", name="name", required)
+
+        label(for="pokemon_type") Type
+        select#pokemon_type(name="pokemon_type", required)
+          each type in ['Normal', 'Fire', 'Water', 'Grass', 'Electric', 'Ice', 'Fighting', 'Poison', 'Ground', 'Flying', 'Psychic', 'Bug', 'Rock', 'Ghost', 'Dragon', 'Dark', 'Steel', 'Fairy']
+            option(value=type.toLowerCase())= type
+
+        label(for="level") Level
+        input#level(type="number", name="level", min="1", max="100", required)
+
+        button(type="submit") Create

@@ -1,0 +1,74 @@
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f5f8fa;
+  color: #33475b;
+  margin: 0;
+}
+
+main {
+  max-width: 720px;
+  margin: 40px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  margin-top: 16px;
+}
+
+a {
+  color: #ff7a59;
+}
+
+.button {
+  display: inline-block;
+  background: #ff7a59;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #dfe3eb;
+}
+
+th {
+  background: #eaf0f6;
+}
+
+td.type {
+  text-transform: capitalize;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 360px;
+}
+
+input,
+select {
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #cbd6e2;
+  border-radius: 4px;
+}
+
+button {
+  background: #ff7a59;
+  color: #fff;
+  border: 0;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}

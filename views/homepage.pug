@@ -1,0 +1,25 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    title= title
+    link(rel="stylesheet", href="/css/style.css")
+  body
+    main
+      a.button(href="/update-cobj") Add to this table
+      h1 Pokémon
+      if pokemons.length
+        table
+          thead
+            tr
+              th Name
+              th Type
+              th Level
+          tbody
+            each pokemon in pokemons
+              tr
+                td= pokemon.properties.name
+                td.type= pokemon.properties.pokemon_type
+                td= pokemon.properties.level
+      else
+        p Nog geen Pokémon gevonden.
