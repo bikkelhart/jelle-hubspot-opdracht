@@ -5,23 +5,20 @@ html(lang="en")
     title= title
     link(rel="stylesheet", href="/css/style.css")
   body
-    main
+    main.wide
       a.button(href="/update-cobj") Add to this table
       h1 Rums
       if rums.length
-        table
-          thead
-            tr
-              th Rum
-              th Distillery Name
-              th Country/Region
-              th Category
-          tbody
-            each rum in rums
+        .table-wrapper
+          table
+            thead
               tr
-                td= rum.properties.rum
-                td= rum.properties.distillery_name
-                td= rum.properties.country_region
-                td= rum.properties.category_1
+                each column in columns
+                  th= column.label
+            tbody
+              each row in rums
+                tr
+                  each value in row
+                    td= value
       else
         p Nog geen rums gevonden.
