@@ -10,11 +10,11 @@ app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
 const PRIVATE_APP_ACCESS = process.env.PRIVATE_APP_ACCESS;
-// Object type id van het custom object Rums in het Bikkelhart demo-account
+// Object type id of the Rums custom object in the Bikkelhart demo account
 const CUSTOM_OBJECT_TYPE = process.env.CUSTOM_OBJECT_TYPE || '2-48625379';
 const PORT = process.env.PORT || 3000;
 
-// De naam-property van Rums; die komt als eerste kolom in de tabel
+// The name property of Rums; shown as the first column in the table
 const NAME_PROPERTY = 'rum';
 
 const hubspot = axios.create({
@@ -29,14 +29,14 @@ function logError(error) {
   console.error(error.response ? error.response.data : error.message);
 }
 
-// Haalt de keuzeopties van een dropdown-property op (bijv. landen)
+// Fetches the options of a dropdown property (e.g. countries)
 async function getOptions(propertyName) {
   const response = await hubspot.get(`/crm/v3/properties/${CUSTOM_OBJECT_TYPE}/${propertyName}`);
   return response.data.options.filter((option) => !option.hidden);
 }
 
-// Haalt alle custom properties van het object op (dus niet de standaard hs_-velden),
-// met de naam-property vooraan
+// Fetches all custom properties of the object (not the default hs_ fields),
+// with the name property first
 async function getCustomProperties() {
   const response = await hubspot.get(`/crm/v3/properties/${CUSTOM_OBJECT_TYPE}`);
   return response.data.results
@@ -44,7 +44,7 @@ async function getCustomProperties() {
     .sort((a, b) => (a.name === NAME_PROPERTY ? -1 : b.name === NAME_PROPERTY ? 1 : a.label.localeCompare(b.label)));
 }
 
-// Zet een ruwe HubSpot-waarde om naar iets leesbaars voor in de tabel
+// Turns a raw HubSpot value into something readable for the table
 function formatValue(property, value) {
   if (value === null || value === undefined || value === '') return '';
   if (property.type === 'enumeration') {
@@ -54,12 +54,12 @@ function formatValue(property, value) {
       .join(', ');
   }
   if (property.type === 'date' || property.type === 'datetime') {
-    return new Date(value).toLocaleDateString('nl-NL');
+    return new Date(value).toLocaleDateString('en-GB');
   }
   return value;
 }
 
-// ROUTE 1: homepage met een tabel van alle Rums en al hun custom properties
+// ROUTE 1: homepage with a table of all Rums and all their custom properties
 app.get('/', async (req, res) => {
   try {
     const columns = await getCustomProperties();
@@ -72,11 +72,11 @@ app.get('/', async (req, res) => {
     res.render('homepage', { title: 'Rums | Integrating With HubSpot I Practicum', columns, rums });
   } catch (error) {
     logError(error);
-    res.status(500).send('Kon de records niet ophalen uit HubSpot. Kijk in de terminal voor details.');
+    res.status(500).send('Could not fetch the records from HubSpot. Check the terminal for details.');
   }
 });
 
-// ROUTE 2: formulier om een nieuwe rum toe te voegen
+// ROUTE 2: form to add a new rum
 app.get('/update-cobj', async (req, res) => {
   try {
     const [countries, categories] = await Promise.all([
@@ -90,11 +90,11 @@ app.get('/update-cobj', async (req, res) => {
     });
   } catch (error) {
     logError(error);
-    res.status(500).send('Kon de formulieropties niet ophalen uit HubSpot. Kijk in de terminal voor details.');
+    res.status(500).send('Could not fetch the form options from HubSpot. Check the terminal for details.');
   }
 });
 
-// ROUTE 3: formulierdata naar HubSpot sturen en terug naar de homepage
+// ROUTE 3: send the form data to HubSpot and redirect to the homepage
 app.post('/update-cobj', async (req, res) => {
   const properties = {
     rum: req.body.rum,
@@ -108,7 +108,7 @@ app.post('/update-cobj', async (req, res) => {
     res.redirect('/');
   } catch (error) {
     logError(error);
-    res.status(500).send('Kon het record niet aanmaken in HubSpot. Kijk in de terminal voor details.');
+    res.status(500).send('Could not create the record in HubSpot. Check the terminal for details.');
   }
 });
 
