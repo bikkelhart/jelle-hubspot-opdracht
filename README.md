@@ -1,50 +1,50 @@
 # HubSpot Custom Object Integration: Rums
 
-Kleine Node.js-app die records van het custom object **Rums** in het Bikkelhart demo-account ophaalt en aanmaakt via de HubSpot CRM API. Interne demo voor Bikkelhart, gebaseerd op de [starter-repository van HubSpot Academy](https://github.com/HubSpot-Academy/integrating-with-hubspot-i-foundations-practicum).
+Small Node.js app that fetches and creates records of the **Rums** custom object in the Bikkelhart demo account through the HubSpot CRM API. Internal demo for Bikkelhart, based on the [HubSpot Academy starter repository](https://github.com/HubSpot-Academy/integrating-with-hubspot-i-foundations-practicum).
 
-Gebouwd met Express, Axios, dotenv en Pug.
+Built with Express, Axios, dotenv and Pug.
 
-## Werkwijze: ontwikkeld met Claude Code
+## Way of working: developed with Claude Code
 
-Bij Bikkelhart werken we tegenwoordig standaard met [Claude Code](https://www.claude.com/product/claude-code) voor ons development werk. Ook dit project is met Claude Code gebouwd: de opzet, de code, de templates en de documentatie. In de commitgeschiedenis zie je dat terug aan de vermelding `Co-Authored-By: Claude`.
+At Bikkelhart we now work with [Claude Code](https://www.claude.com/product/claude-code) as our standard tool for development work. This project was built with Claude Code as well: the setup, the code, the templates and the documentation. You can see this in the commit history through the `Co-Authored-By: Claude` trailer.
 
-Het werk is gecontroleerd door Jelle van den Berg. Hij heeft de keuzes gemaakt (zoals het custom object Rums uit het demo-account), de HubSpot-inrichting beoordeeld en de werking van de app getest.
+The work was reviewed by Jelle van den Berg. He made the decisions (such as using the existing Rums custom object from the demo account), reviewed the HubSpot setup and tested the app.
 
-## Lijstweergave van het custom object
+## Custom object list view
 
 https://app.hubspot.com/contacts/6645431/objects/2-48625379/views/all/list
 
-## HubSpot-inrichting
+## HubSpot setup
 
-**Service key** "Jelle HubSpot opdracht" in het demo-account (de opvolger van private apps), met deze scopes:
+**Service key** "Jelle HubSpot opdracht" in the demo account (the successor of private apps), with these scopes:
 
 - `crm.schemas.custom` (read/write)
 - `crm.objects.custom` (read/write)
 - `crm.objects.contacts` (read/write)
 
-**Custom object Rums** (`2-48625379`), dat al bestond in het demo-account en is geassocieerd met Contacts.
+**Custom object Rums** (`2-48625379`), which already existed in the demo account and is associated with Contacts.
 
-De homepage toont **alle custom properties** van Rums (21 kolommen). De kolommen en labels worden live uit HubSpot opgehaald, dus een nieuwe property verschijnt vanzelf in de tabel.
+The homepage shows **all custom properties** of Rums (21 columns). The columns and labels are fetched live from HubSpot, so a new property shows up in the table automatically.
 
-Het formulier vult deze properties in:
+The form fills in these properties:
 
 | Property | Label | Type |
 | --- | --- | --- |
-| `rum` | Rum | string (de naam, verplicht) |
+| `rum` | Rum | string (the name, required) |
 | `distillery_name` | Distillery Name | string |
-| `country_region` | Country/Region | enumeration (landen) |
+| `country_region` | Country/Region | enumeration (countries) |
 | `category_1` | Category 1 | enumeration (Aged, Light, Heavy, Mixed) |
 
-De keuzeopties in het formulier worden live uit HubSpot opgehaald.
+The dropdown options in the form are fetched live from HubSpot.
 
-## Aan de slag
+## Getting started
 
-1. Installeer de packages:
+1. Install the packages:
    ```
    npm install
    ```
-2. Kopieer `.env.example` naar `.env` en vul `PRIVATE_APP_ACCESS` in met het token van de service key. `.env` staat in `.gitignore` en komt dus niet in de repository.
-3. Start de app:
+2. Copy `.env.example` to `.env` and set `PRIVATE_APP_ACCESS` to the token of the service key. `.env` is listed in `.gitignore`, so it never ends up in the repository.
+3. Start the app:
    ```
    node index.js
    ```
@@ -52,20 +52,20 @@ De keuzeopties in het formulier worden live uit HubSpot opgehaald.
 
 ## Routes
 
-| Methode | Route | Wat het doet |
+| Method | Route | What it does |
 | --- | --- | --- |
-| GET | `/` | Haalt alle rums op, met al hun custom properties, en toont ze in een tabel (`homepage.pug`) |
-| GET | `/update-cobj` | Toont het formulier (`updates.pug`) |
-| POST | `/update-cobj` | Maakt een nieuwe rum aan in HubSpot en stuurt je terug naar de homepage |
+| GET | `/` | Fetches all rums with all their custom properties and shows them in a table (`homepage.pug`) |
+| GET | `/update-cobj` | Shows the form (`updates.pug`) |
+| POST | `/update-cobj` | Creates a new rum in HubSpot and redirects back to the homepage |
 
-## Projectstructuur
+## Project structure
 
 ```
 public/css/style.css
 views/
-  contacts.pug   (referentievoorbeeld)
-  homepage.pug   (tabel met records)
-  updates.pug    (formulier voor nieuwe records)
+  contacts.pug   (reference example)
+  homepage.pug   (table with records)
+  updates.pug    (form for new records)
 .env.example
 .gitignore
 index.js

@@ -1,7 +1,7 @@
 {
   "name": "jelle-hubspot-opdracht",
   "version": "1.0.0",
-  "description": "Kleine Node.js-app die records van het HubSpot custom object Rums ophaalt en aanmaakt.",
+  "description": "Small Node.js app that fetches and creates records of the HubSpot custom object Rums.",
   "main": "index.js",
   "private": true,
   "scripts": {
